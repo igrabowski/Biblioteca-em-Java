@@ -1,0 +1,4 @@
+1;sla;n sei;true
+2;sla;asafe;false
+3;0;2;true
+4;senhor dos aneis;asafe;true

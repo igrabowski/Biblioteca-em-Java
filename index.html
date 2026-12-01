@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiblioTech – Documentação</title>
+<style>
+body{font-family:system-ui,Segoe UI,sans-serif;max-width:960px;margin:0 auto;padding:24px;line-height:1.6;color:#1f2937}
+h1{color:#1e3a5f}h2{border-bottom:2px solid #1e3a5f;padding-bottom:4px;margin-top:36px;color:#1e3a5f}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}th{background:#e8eef5}
+code,pre{background:#f1f5f9;padding:2px 6px;border-radius:4px}pre{padding:12px;overflow-x:auto}
+.diagrama{overflow-x:auto;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+</style>
+</head>
+<body>
+<h1>BiblioTech</h1>
+<p><em>Sistema de gerenciamento de biblioteca em Java (terminal)</em></p>
+
+<h2>Nome do projeto</h2>
+<p>BiblioTech</p>
+
+<h2>Tema escolhido</h2>
+<p>Gestão de bibliotecas: controle de acervo, usuários e empréstimos de livros.</p>
+
+<h2>Descrição do problema</h2>
+<p>Bibliotecas pequenas (escolares, comunitárias) costumam controlar o acervo e os empréstimos em cadernos ou planilhas soltas. Isso gera perda de informação, dificuldade para saber se um livro está disponível e falta de registro de quem está com cada exemplar.</p>
+
+<h2>Objetivo do sistema</h2>
+<p>Permitir o cadastro de livros e usuários e o registro de empréstimos e devoluções por meio de um menu no terminal, mantendo os dados salvos em arquivos para que continuem disponíveis nas próximas execuções.</p>
+
+<h2>Requisitos funcionais</h2>
+<table>
+<tr><th>Código</th><th>Descrição</th></tr>
+<tr><td>RF01</td><td>O sistema deve permitir cadastrar livros (título e autor), gerando um ID automático.</td></tr>
+<tr><td>RF02</td><td>O sistema deve permitir cadastrar usuários (nome e e-mail), gerando um ID automático.</td></tr>
+<tr><td>RF03</td><td>O sistema deve listar livros e usuários cadastrados, indicando a disponibilidade de cada livro.</td></tr>
+<tr><td>RF04</td><td>O sistema deve permitir buscar livros por termo (título, autor).</td></tr>
+<tr><td>RF05</td><td>O sistema deve registrar empréstimos, validando a existência do livro e do usuário e a disponibilidade do livro.</td></tr>
+<tr><td>RF06</td><td>O sistema deve registrar devoluções, tornando o livro disponível novamente.</td></tr>
+<tr><td>RF07</td><td>O sistema deve listar os empréstimos ativos.</td></tr>
+<tr><td>RF08</td><td>O sistema deve gravar os dados em arquivos (pasta <code>dados/</code>) e carregá-los ao iniciar.</td></tr>
+</table>
+
+<h2>Diagrama de classes UML</h2>
+<div class="diagrama">
+<svg viewBox="0 0 900 650" width="100%" font-family="monospace" font-size="11" xmlns="http://www.w3.org/2000/svg">
+<g fill="#fff" stroke="#1e3a5f" stroke-width="1.5">
+<rect x="300" y="20" width="300" height="312"/><rect x="680" y="20" width="200" height="124"/>
+<rect x="20" y="380" width="240" height="214"/><rect x="320" y="380" width="260" height="248"/><rect x="640" y="380" width="240" height="168"/>
+</g>
+<g stroke="#1e3a5f">
+<path d="M300 48H600M300 156H600M680 48H880M680 76H880M20 408H260M20 484H260M320 408H580M320 500H580M640 408H880M640 468H880"/>
+<path fill="none" d="M450 332V380M330 332V356H140V380M570 332V356H760V380M600 70H680M320 440H260M580 440H640" stroke-width="1.3"/>
+</g>
+<g fill="#fff" stroke="#1e3a5f"><path d="M450 332l8 8-8 8-8-8zM330 332l8 8-8 8-8-8zM570 332l8 8-8 8-8-8z"/></g>
+<g fill="#1f2937" text-anchor="middle" font-weight="bold" font-size="13">
+<text x="450" y="38">Biblioteca</text><text x="780" y="38">Repositorio</text><text x="140" y="398">Livro</text><text x="450" y="398">Emprestimo</text><text x="760" y="398">Usuario</text></g>
+<g fill="#1f2937">
+<text x="310" y="66">-livros: List&lt;Livro&gt;<tspan x="310" dy="16">-usuarios: List&lt;Usuario&gt;</tspan><tspan x="310" dy="16">-emprestimos: List&lt;Emprestimo&gt;</tspan><tspan x="310" dy="16">-repoLivros: Repositorio</tspan><tspan x="310" dy="16">-repoUsuarios: Repositorio</tspan><tspan x="310" dy="16">-repoEmprestimos: Repositorio</tspan>
+<tspan x="310" dy="28">+cadastrarLivro(titulo, autor): Livro</tspan><tspan x="310" dy="16">+cadastrarUsuario(nome, email): Usuario</tspan><tspan x="310" dy="16">+getLivros(): List&lt;Livro&gt;</tspan><tspan x="310" dy="16">+getUsuarios(): List&lt;Usuario&gt;</tspan><tspan x="310" dy="16">+buscarLivrosPorTitulo(termo): List</tspan><tspan x="310" dy="16">+emprestar(idLivro, idUsuario): String</tspan><tspan x="310" dy="16">+devolver(idEmprestimo): String</tspan><tspan x="310" dy="16">+getEmprestimosAtivos(): List</tspan><tspan x="310" dy="16">-carregar()</tspan><tspan x="310" dy="16">-salvar()</tspan></text>
+<text x="690" y="66">-caminho: Path<tspan x="690" dy="28">+ler(): List&lt;String&gt;</tspan><tspan x="690" dy="16">+gravar(linhas: List&lt;String&gt;)</tspan></text>
+<text x="30" y="426">-id: int<tspan x="30" dy="16">-titulo: String</tspan><tspan x="30" dy="16">-autor: String</tspan><tspan x="30" dy="16">-disponivel: boolean</tspan><tspan x="30" dy="28">+getId(): int</tspan><tspan x="30" dy="16">+getTitulo(): String</tspan><tspan x="30" dy="16">+isDisponivel(): boolean</tspan><tspan x="30" dy="16">+setDisponivel(boolean)</tspan><tspan x="30" dy="16">+toLinha(): String</tspan><tspan x="30" dy="16">+deLinha(String): Livro</tspan></text>
+<text x="330" y="426">-id: int<tspan x="330" dy="16">-idLivro: int</tspan><tspan x="330" dy="16">-idUsuario: int</tspan><tspan x="330" dy="16">-dataEmprestimo: LocalDate</tspan><tspan x="330" dy="16">-dataDevolucao: LocalDate</tspan><tspan x="330" dy="28">+getId(): int</tspan><tspan x="330" dy="16">+getIdLivro(): int</tspan><tspan x="330" dy="16">+getIdUsuario(): int</tspan><tspan x="330" dy="16">+isAtivo(): boolean</tspan><tspan x="330" dy="16">+devolver()</tspan><tspan x="330" dy="16">+toLinha(): String</tspan><tspan x="330" dy="16">+deLinha(String): Emprestimo</tspan></text>
+<text x="650" y="426">-id: int<tspan x="650" dy="16">-nome: String</tspan><tspan x="650" dy="16">-email: String</tspan><tspan x="650" dy="28">+getId(): int</tspan><tspan x="650" dy="16">+getNome(): String</tspan><tspan x="650" dy="16">+toLinha(): String</tspan><tspan x="650" dy="16">+deLinha(String): Usuario</tspan></text>
+<text x="606" y="64">usa (3x)</text><text x="454" y="360">1</text><text x="334" y="350">1</text><text x="574" y="350">1</text>
+<text x="144" y="372">0..*</text><text x="764" y="372">0..*</text><text x="454" y="374">0..*</text>
+<text x="262" y="434">1</text><text x="294" y="434">0..*</text><text x="584" y="434">0..*</text><text x="628" y="434">1</text>
+</g>
+</svg>
+</div>
+<p><small>Losango = agregação: <code>Biblioteca</code> mantém as coleções de <code>Livro</code>, <code>Usuario</code> e <code>Emprestimo</code> e usa <code>Repositorio</code> para persistir cada uma em arquivo. <code>Emprestimo</code> referencia livro e usuário pelo ID.</small></p>
+
+<h2>Como executar</h2>
+<pre>javac -d out src/*.java
+java -cp out Main</pre>
+<p>Os dados são gravados em <code>dados/livros.txt</code>, <code>dados/usuarios.txt</code> e <code>dados/emprestimos.txt</code>.</p>
+
+<h2>Equipe</h2>
+<p>Integrantes: Asafe Ivan Soares Goncalves, Igor Grabowski</p>
+</body>
+</html>
